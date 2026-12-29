@@ -1,6 +1,6 @@
-# ReleasePulse Read-Only Changelog Export (Draft-Only Blueprint)
+# ReleasePulse Read-Only Changelog Export
 
-> **Status:** Draft-only MIT blueprint awaiting owner 1-tap approval before publishing to GitHub Marketplace.
+Strictly read-only MIT GitHub Action for deterministic local changelog export (zero write scopes, zero external egress).
 
 Strictly read-only GitHub Action (`permissions: contents: read`, `pull-requests: read`) that converts merged PR metadata into a formula-injection-neutralized `releases.csv` and `CHANGELOG-draft.md` with **zero repository write scopes**, **zero secrets**, and **zero external network egress**.
 
@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: releasepulse/changelog-action@v1
+      - uses: ReleasePulse/changelog-action@v1.0.0
         with:
           input_json: merged-prs.json
           output_csv: releases.csv
