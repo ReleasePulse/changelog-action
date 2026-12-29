@@ -1,0 +1,22 @@
+name: "ReleasePulse Read-Only Changelog Export"
+description: "Strictly read-only GitHub Action that exports merged PR metadata to local CSV & Markdown with zero write scopes and zero external egress."
+author: "ReleasePulse"
+branding:
+  icon: "file-text"
+  color: "blue"
+inputs:
+  input_json:
+    description: "Path to local JSON array of merged PR metadata (default: merged-prs.json)"
+    required: false
+    default: "merged-prs.json"
+  output_csv:
+    description: "Path for exported CSV file (formula-injection neutralized)"
+    required: false
+    default: "releases.csv"
+  output_md:
+    description: "Path for exported Keep-a-Changelog style Markdown draft"
+    required: false
+    default: "CHANGELOG-draft.md"
+runs:
+  using: "node20"
+  main: "export.mjs"
